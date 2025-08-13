@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>词轮游戏 (Word Wheel)</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- 添加图标字体 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 固定标题栏 -->
+        <header>
+            <h1>词轮游戏</h1>
+            <!-- 主题切换按钮 -->
+            <div class="theme-toggle" id="theme-toggle">
+                <span class="toggle-icon sun"><i class="bi bi-sun-fill"></i></span>
+                <span class="toggle-icon moon"><i class="bi bi-moon-fill"></i></span>
+                <span class="toggle-dot"></span>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 三栏布局 -->
+            <div class="content-wrapper">
+                <!-- 左侧游戏说明 -->
+                <aside class="game-instruction">
+                    <div class="instruction-header">
+                        <h2>游戏说明</h2>
+                    </div>
+                    <div class="instruction-content">
+                        <div class="instruction-item">
+                            <div class="step-number">1</div>
+                            <p>点击"抽取词语"按钮开始词语轮转</p>
+                        </div>
+                        <div class="instruction-item">
+                            <div class="step-number">2</div>
+                            <p>再次点击按钮停止轮转，显示最终词语</p>
+                        </div>
+                        <div class="instruction-item">
+                            <div class="step-number">3</div>
+                            <p>右侧面板自动记录抽取历史</p>
+                        </div>
+                        <div class="instruction-item">
+                            <div class="step-number">4</div>
+                            <p>点击"查看词库"可浏览所有可用词语</p>
+                        </div>
+                        <div class="instruction-note">
+                            <p>适用于团队游戏、即兴表演、课堂互动等场景</p>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- 中间词语轮转 -->
+                <main>
+                    <div class="section-header">
+                        <h2>词语轮转</h2>
+                    </div>
+                    <div class="word-display">
+                        <div class="word-wheel">
+                            <span id="word">准备开始</span>
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="generate-btn" class="btn">抽取词语</button>
+                        <button id="show-library-btn" class="btn secondary">查看词库</button>
+                    </div>
+                </main>
+                
+                <!-- 右侧抽取记录 -->
+                <aside class="history-panel">
+                    <div class="history-header">
+                        <h2>抽取记录</h2>
+                        <button id="clear-history" class="btn-small">清空</button>
+                    </div>
+                    <div class="history-list" id="history-list">
+                        <p class="empty-history">暂无记录</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+        
+        <!-- 固定页脚 -->
+        <footer>
+            <p>© <span id="current-year"></span> 词轮游戏 - 简单的本地 Web 应用</p>
+        </footer>
+        
+        <!-- 词库模态窗口 -->
+        <div id="library-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>词库列表</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" data-category="idioms">成语类</button>
+                    <button class="tab-btn" data-category="actions">动作表演类</button>
+                    <button class="tab-btn" data-category="popular">流行文化类</button>
+                </div>
+                <div class="tab-content">
+                    <div id="idioms" class="word-list active"></div>
+                    <div id="actions" class="word-list"></div>
+                    <div id="popular" class="word-list"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 返回顶部按钮 -->
+        <div class="back-to-top" id="back-to-top">
+            <i class="bi bi-arrow-up"></i>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 
